@@ -18,7 +18,7 @@ An ObjectPeer can be created through its constructor ObjectPeer(Socket, ObjectRe
 - connect(String address, int port)
 - connect(String address, int port, ObjectRegistry registry)
 
-Both create a new TCP socket and pass it to the constructor of ObjectPeer. The first assigns to the ObjectPeer a new empty ObjectRegistry, the seconds assigns to it the passed registry.
+Both create a new TCP socket and pass it to the constructor of ObjectPeer. The first assigns to the ObjectPeer a new empty ObjectRegistry, the seconds assigns the passed registry to it.
 
 The ObjectPeer exposes the following instance methods:
 
