@@ -17,6 +17,7 @@ The ObjectPeer is the component that manages the connection beetween two machine
 An ObjectPeer can be created through its constructor ObjectPeer(Socket, ObjectRegistry), that receives the TCP socket of the connection, and the registry where remote object must be published, or it can be created through the following static methods of the class ObjectPeer:
 - connect(String address, int port)
 - connect(String address, int port, ObjectRegistry registry)
+
 Both create a new TCP socket and pass it to the constructor of ObjectPeer. The first assigns to the ObjectPeer a new empty ObjectRegistry, the seconds assigns to it the passed registry.
 
 The ObjectPeer exposes the following instance methods:
