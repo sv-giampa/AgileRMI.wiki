@@ -9,7 +9,7 @@ Another important goal is to use a lightweight communication over a single TCP c
 ## The main components of the library
 The library exposes two main components: 
 - ObjectPeer: manages the connection between the local machine and the remote one;
-- ObjectRegistry: is used to publish objects, to set which interfaces must be automatically references and to attach failure observers.
+- ObjectRegistry: is used to publish objects, to set which interfaces must be automatically referenced and to attach failure observers.
 
 ### The ObjectPeer class
 The ObjectPeer is the component that manages the connection beetween two machines over a TCP socket. On creation, it starts a sender thread and a receiver thread. The first send invocation requests and responses. The second receives the same invocation requests and responses and invokes the requested methods. The sender serialize argument and return objects, and automatically creates remote references for remote objects both on client and server, when it is necessary. The receiver deserialize argument and return objects, and creates new stubs for the received references to remote objects.
