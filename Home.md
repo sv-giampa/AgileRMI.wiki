@@ -9,18 +9,26 @@ Another important goal is to use a lightweight communication over a single TCP c
 ## The main components of the library
 The library exposes two main components: 
 - ObjectPeer: manages the connection between the local machine and the remote one;
-- ObjectRegistry: is used to publish objects, to set which interfaces must be automatically referenced and to attach failure observers.
+- ObjectRegistry: is used to publish objects, to set which interfaces must be automatically referenced and to attach failure observers;
+- FailureObserver: is the interface to implement to create the object that deals with communication failures.
 
 ### The ObjectPeer class
 The ObjectPeer is the component that manages the connection beetween two machines over a TCP socket. On creation, it starts a sender thread and a receiver thread. The first send invocation requests and responses. The second receives the same invocation requests and responses and invokes the requested methods. The sender serialize argument and return objects, and automatically creates remote references for remote objects both on client and server, when it is necessary. The receiver deserialize argument and return objects, and creates new stubs for the received references to remote objects.
 
 An ObjectPeer can be created through its constructor ObjectPeer(Socket, ObjectRegistry), that receives the TCP socket of the connection, and the registry where remote object must be published, or it can be created through the following static methods of the class ObjectPeer:
-- connect(String address, int port)
-- connect(String address, int port, ObjectRegistry registry)
+- `connect(String address, int port)`
+- `connect(String address, int port, ObjectRegistry registry)`
 
 Both create a new TCP socket and pass it to the constructor of ObjectPeer. The first assigns to the ObjectPeer a new empty ObjectRegistry, the seconds assigns the passed registry to it.
 
 The ObjectPeer exposes the following instance methods:
+- `<T> T getStub(String objectId, Class<T> stubInterface)`:
+this method is called on a connected ObjectPeer. It is a factory method used to create new stubs representing remote objects. To identify a remote object a stub needs the remote object identifier (first parameter). The fatory methods must know the Java interface which methods are the remotely exported methods on the server by the remote object. The method return an object of that interface that is ready to be used. All the stubs returned by this method are directly backed by the ObjectPeer that created them. The ObjectPeer worries about collecting invocations to its stubs and send them the responses by the remote objects they represent.
 
+- `void dispose()`:
+Destroys the ObjectPeer and frees all the resources used by it. After a call to this method the ObjectPeer is no longer usable to get new stubs. The stubs backed by a disposed ObjectPeer becomes unusable and any call to a method of these stubs returns default value of its return value: _null_ for non primitive types, _0_ for all primitive types, that is _false_ for boolean types. A call to this method does not signal any failure to the attached failure observers.
+
+- `boolean isDisposed()`:
+returns true if the ObjectPeer has been disposed and it is no longer usable, due to a call to the `dispose()` method or to a communication failure. It returns false if the ObjectPeer is up.
 
 TO BE CONTINUED
