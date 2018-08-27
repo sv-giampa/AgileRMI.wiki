@@ -85,6 +85,6 @@ registry.publish(o, ServiceObserver.class);
 ```
 registry.setAutoReferenced(ServiceObserver.class);
 ```
-Notably the third method won't know the actual observer implementation, because it is saying that the observer will be automatically remotely referenced at the sending time, if and only if its formal invocation type is `ServiceObserver`. This mechanism should be preferred on client side, because the configurator code does not need to know the actual objects used by application. It is a conceptual assert, the `ServiceObserver` instances are observers, and this imply that all these instances must be remotely referenced.
+Notably the third method won't know the actual observer implementation, because it is saying that the observer will be automatically remotely referenced at the sending time, if and only if its formal invocation type is `ServiceObserver`. This mechanism should be preferred on client side, because the configurator code does not need to know the actual objects used by application. The third method is a conceptual assert: the `ServiceObserver` instances are observers and this imply that all these instances must be remotely referenced.
 
 ... TO BE CONTINUED ...
