@@ -31,4 +31,17 @@ Destroys the ObjectPeer and frees all the resources used by it. After a call to 
 - `boolean isDisposed()`:
 returns true if the ObjectPeer has been disposed and it is no longer usable, due to a call to the `dispose()` method or to a communication failure. It returns false if the ObjectPeer is up.
 
-TO BE CONTINUED
+### ObjectRegistry class
+This class defines a structure similar to the standard RMI remote registry, which exposes the remote objects on the network. In this library a registry is just a data structure, it is not an active server. It is used for more than remote object registration. Follows a list of the main task executed by this class:
+- Remote objects registration: Given any object 'O' that implements some interface 'I', 'O' can be exported as remote object respect to the 'I' interface. The interface 'I' defines the business service methods to publish, and the object 'O' represents the implementation of that service;
+- Automatic remote objects referencing registration: the library can be instructed to automatically publish all the objects that implement and are passed to or from an invocation with a specific formal parameter type;
+- Failure observers registration;
+
+Every ObjectPeer must be associated to an ObjectRegistry at construction time. After the ObjectPeer construction, the ObjectRegistry cannot be changed anymore. An ObjectRegistry instance can be shared across any number of ObjectPeer instances.
+
+### FailureObserver interface
+This interface is the only one used to collect data about communication failures. It exposes one method only:
+
+`void failure(ObjectPeer objectPeer, Exception exception);`
+
+where the first parameter is the object peer which suffered the failure, and the second parameter is the exception related to the failure. Any implementation of this interface can be registered on an ObjectRegistry instance, enabling it to receive failures from all the ObjectPeer instances which use that registry.
