@@ -6,7 +6,85 @@ On the client side, the application needs to get remote object stubs, to instruc
 
 In this article, client functionalities are practically shown.
 
-## 1. Let define the application business
-At first, define the classes of the application, possibly using the Software Engineering principles (eg. create interfaces that define the operations and requisites of the relative implementations).
+# 1. Let define the application business
+At first, define the classes of the application, possibly using the Software Engineering principles (eg. create interfaces that define the operations and requirements of the relative implementations).
+
+The next interface define the business operations exposed by the server:
+```
+public interface Service {
+
+	int square(int x);
+	
+	double add(double x, double y);
+	
+	void printlnOnServer(String message);
+	
+	void startObserversCalls();
+
+	void attachObserver(ServiceObserver o);
+	
+	void detachObserver(ServiceObserver o);
+	
+}
+```
+
+The following interface define the operations for the observers used by the previous one:
+```
+public interface ServiceObserver {
+	void update(Service service);
+}
+```
+On client, the goal is to get the stub of a server side implementation of the `Service` interface and execute its methods remotely on the server, obtaining the result value back to the client. A particular goal is to attach a remote observer to the remote `Service` implementation, getting the code of that observer executed on the client, not on the server.
+
+# 2. Get the object registry on client side
+To get an ObjectRegistry instance on client side, there are more ways:
+#### 2.1. Using the UnifiedClient class
+Using the UnifiedClient class is the simplest way:
+```
+ObjectRegistry registry = UnifiedClient.getRegistry();
+```
+All the stubs created by UnifiedClient use this registry.
+
+See the [2. Simplest Server and Client configurations](https://github.com/sv-giampa/CoarseRMI/wiki/2.-Simplest-Server-and-Client-configurations) article.
+
+#### 2.2. Creating a new ObjectPeer
+Create a new object peer and get its new empty registry:
+```
+ObjectPeer peer = ObjectPeer.connect(address, port);
+ObjectRegistry registry = peer.getRegistry();
+```
+or create a registry manually then the ObjectPeer instance:
+```
+ObjectRegistry registry = new ObjectRegistry();
+ObjectPeer peer = ObjectPeer.connect(address, port, registry);
+```
+
+# 3. Publish the observer
+Now, possessing the ObjectRegistry instance, to expose the client implementation of the observer, the client must register the observer on its registry. Before all, let's define the observer implementation:
+```
+ServiceObserver o = new ServiceObserver() {
+	int counter = 0;
+
+	@Override
+	public void update(Service test) {
+		counter++;
+		System.out.println("TestObserver callback #" + counter);
+	}
+};
+```
+There are three ways to register the observer on the registry:
+- Publish `o` respect to the `ServiceObserver` interface, binding it to a name:
+```
+registry.publish("myObserver", o, ServiceObserver.class);
+```
+- Publish `o` respect to the `ServiceObserver` interface, without a name (it will be bound to a generated identifier):
+```
+registry.publish(o, ServiceObserver.class);
+```
+- Simply set the automatic referencing for the `ServiceObserver` interface:
+```
+registry.setAutoReferenced(ServiceObserver.class);
+```
+Notably the third method won't know the actual observer implementation, because it is saying that the observer will be automatically remotely referenced at the sending time, if and only if its formal invocation type is `ServiceObserver`. This mechanism should be preferred on client side, because the configurator code does not need to know the actual objects used by application. It is a conceptual assert, the `ServiceObserver` instances are observers, and this imply that all these instances must be remotely referenced.
 
 ... TO BE CONTINUED ...
