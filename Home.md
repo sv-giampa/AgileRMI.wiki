@@ -6,4 +6,6 @@ The main goal of the library is to separate interests of connection management a
 
 Another important goal is to use a lightweight communication over a single TCP connection, allowing, when necessary, also the creation of more connections between two machines.
 
-In the next articles follows a more detailed description about the classes of the libray and their use. For more details about classes and methods, see the JavaDoc at https://sv-giampa.github.io/CoarseRMI/
+In the next articles follows a more detailed description about the classes of the libray and their use. For more details about classes and methods, see the JavaDoc at: 
+
+* https://sv-giampa.github.io/CoarseRMI/
