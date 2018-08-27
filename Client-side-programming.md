@@ -130,5 +130,3 @@ Let's go see the complete example code at:
 https://github.com/sv-giampa/CoarseRMI/tree/master/examples
 
 See, in the client code, the clean division beetween the configuration code and the business code.
-
-... TO BE CONTINUED ...
