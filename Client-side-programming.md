@@ -6,7 +6,7 @@ On the client side, the application needs to get remote object stubs, to instruc
 
 In this article, client functionalities are practically shown.
 
-# 1. Let define the application business
+## 1. Let define the application business
 At first, define the classes of the application, possibly using the Software Engineering principles (eg. create interfaces that define the operations and requirements of the relative implementations).
 
 The next interface define the business operations exposed by the server:
@@ -36,7 +36,7 @@ public interface ServiceObserver {
 ```
 On client, the goal is to get the stub of a server side implementation of the `Service` interface and execute its methods remotely on the server, obtaining the result value back to the client. A particular goal is to attach a remote observer to the remote `Service` implementation, getting the code of that observer executed on the client, not on the server.
 
-# 2. Get the object registry on client side
+## 2. Get the object registry on client side
 To get an ObjectRegistry instance on client side, there are more ways:
 #### 2.1. Using the UnifiedClient class
 Using the UnifiedClient class is the simplest way:
@@ -59,7 +59,7 @@ ObjectRegistry registry = new ObjectRegistry();
 ObjectPeer peer = ObjectPeer.connect(address, port, registry);
 ```
 
-# 3. Publish the observer
+## 3. Publish the observer
 Now, possessing the ObjectRegistry instance, to expose the client implementation of the observer, the client must register the observer on its registry. Before all, let's define the observer implementation:
 ```
 ServiceObserver o = new ServiceObserver() {
