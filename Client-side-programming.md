@@ -1,4 +1,4 @@
-In this article the example application will be shown. The example code can be found at:
+In this article, it will be shown the example application that can be found at:
 
 https://github.com/sv-giampa/CoarseRMI/tree/master/examples
 
