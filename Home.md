@@ -1,11 +1,11 @@
 CoarseRMI is a java library that implements Remote Method Invocation in a simple and lightweight way, without facing up with the Java RMI specification and code mobility. The used RMI protocol does not adhere to the Java RMI specification.
 
-# Goals
+## Goals
 The main goal of the library is to separate interests of connection management and business services implementation, that is, after the creation of the connection and the opportune configuration, the client must not worry about the communication details, must not catch connection exceptions (like RemoteException in standard Java RMI), and the code that manages failures is substantially isolated from the business operations of the client. So that, just use remote objects like they are on local machine, and write apart the code that manages failures, without constraints on the business interfaces (like  the implementation or extension of the 'Remote' interface in Java RMI).
 
 Another important goal is to use a lightweight communication over a single TCP connection, allowing, when necessary, also the creation of more connections between two machines.
 
-# Route
+## Route
 In the next articles follows a more detailed description about the classes of the libray and their use. For more details about classes and methods, see the JavaDoc at: 
 
 * https://sv-giampa.github.io/CoarseRMI/
