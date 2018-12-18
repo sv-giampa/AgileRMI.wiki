@@ -6,6 +6,8 @@ The main goal of the library is to separate interests of connection management a
 Another important goal is to use a lightweight communication over a single TCP connection, allowing, when necessary, also the creation of more connections between two machines.
 
 ## Route
-In the next articles follows a more detailed description about the classes of the libray and their use. For more details about classes and methods, see the JavaDoc at: 
+* Continue to see the next articles first
+* See the JavaDoc for more detailed descriptions on the implementation: https://sv-giampa.github.io/AgileRMI/
+* See the [https://github.com/sv-giampa/AgileRMI/tree/master/examples](examples) and, if interested, the [JUnit test project](https://github.com/sv-giampa/AgileRMI/tree/master/test/AgileRMI%20-%20Test) to know more about the libray the at practical level
 
-* https://sv-giampa.github.io/AgileRMI/
+
