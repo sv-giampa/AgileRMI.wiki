@@ -8,7 +8,7 @@ Another important goal is to use a lightweight communication over a single TCP c
 ## Route
 1. Continue to see the next articles first;
 2. See the [https://github.com/sv-giampa/AgileRMI/tree/master/examples](examples) and, if interested, the [JUnit test project](https://github.com/sv-giampa/AgileRMI/tree/master/test/AgileRMI%20-%20Test) to know more about the libray at the practical level;
-3. See the [JavaDoc](https://sv-giampa.github.io/AgileRMI/) for more detailed descriptions on the implementation;
+3. See the [JavaDoc](https://sv-giampa.github.io/AgileRMI/) for more detailed descriptions on the implementation.
 
 
 
