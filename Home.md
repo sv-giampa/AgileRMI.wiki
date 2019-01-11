@@ -1,7 +1,7 @@
 AgileRMI is a java library that implements Remote Method Invocation in a complete and lightweight way.
 
 ## Main Components
-Agile RMI allows to build secure and sofisticated network applications exporting to the application domain its Remote Method Invocation protocol. Precisely, Agile RMI places itself at the top of the protocolar stack. Moreover, the library allows to customize its underlying protocolar layers through a set of components and classes. In the following diagram, it is clear where the Agile RMI core is placed and what protocols and components it uses:
+Agile RMI allows to build secure and complex network applications by exporting its Remote Method Invocation protocol to the application domain. More precisely, Agile RMI places itself at the top of the protocolar stack. Moreover, the library allows to customize its underlying protocolar layers through a set of components and classes. In the following diagram, it is clear where the Agile RMI core is placed and what protocols and components it uses:
 
 ![](https://github.com/sv-giampa/AgileRMI/raw/master/diagrams/components.bmp)
 
