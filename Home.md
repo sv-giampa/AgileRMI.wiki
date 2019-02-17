@@ -9,7 +9,7 @@ All the boxes placed just under the RMI/RPC box, represent the underlying protoc
 For other stages Agile RMI provides customization in the following manners:
 - it uses its Protocol Endpoint Factories (see agilermi.communication.ProtocolEndpointFactory interface) to allow the developer to customize the data transformation stage or to provide its own underlying protocol;
 - it uses implementation of the SocketFactory and ServerSocketFactory classes of the JDK to customize sockets creation, for example when a specific SSL configuration is needed;
-- it uses custom implementations of its agilermi.authentication.Authenticator interface, provided by the developer, to authenticate and authorize users. In the best case, the developer provides an instance of Authenticator that is an adapter that accesses an existing authentication system (for example, the authentication system implemented in the application domain).
+- it uses custom implementations of its agilermi.authentication.Authenticator interface, provided by the developer, to authenticate and authorize users. In the best case, the developer provides an instance of Authenticator that is an adapter that accesses an existing authentication system (for example, the authentication system implemented for the specific application domain).
 
 ## Route
 1. Continue to see the next articles first;
